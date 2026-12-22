@@ -239,7 +239,7 @@ mod tests {
             "launch": [
                 {"name": "advisor", "exe": "C:\\Python\\python.exe", "args": ["-m", "x", "{game_pid}"]},
                 {"name": "bad", "exe": 7},
-                {"name": "overlay", "exe": "C:\\Python\\pythonw.exe", "window": false}
+                {"name": "overlay", "exe": "C:\\Python\\python.exe", "window": false}
             ]
         }"#;
         std::fs::write(dir.join(CONFIG_FILE), text).unwrap();

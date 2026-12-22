@@ -122,7 +122,7 @@ The setup exe does not write `launch` entries. Add them to `hachimi\career_captu
     },
     {
       "name": "overlay",
-      "exe": "E:\\Uma-Career-Advisor\\.venv\\Scripts\\pythonw.exe",
+      "exe": "E:\\Uma-Career-Advisor\\.venv\\Scripts\\python.exe",
       "args": [
         "-m", "uma_advisor.overlay.window",
         "--feed", "127.0.0.1:8765",
@@ -139,7 +139,7 @@ The setup exe does not write `launch` entries. Add them to `hachimi\career_captu
 }
 ```
 
-Replace the `E:\` paths with your install locations. Entries use these fields:
+Replace the `E:\` paths with your install locations. Use `python.exe` with `"window": false`, not `pythonw.exe`: a Python 3.13 venv `pythonw.exe` starts the base `python.exe`, which opens a visible console window when `CREATE_NO_WINDOW` is inherited from the game. Entries use these fields:
 
 | Field | Default | Meaning |
 |---|---|---|

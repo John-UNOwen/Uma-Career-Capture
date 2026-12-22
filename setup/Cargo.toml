@@ -1,0 +1,31 @@
+[package]
+name = "career-capture-setup"
+version = "0.1.0"
+edition = "2021"
+license = "MPL-2.0"
+description = "One-file Windows setup for the career capture Hachimi Edge plugin."
+publish = false
+
+[[bin]]
+name = "career_capture_setup"
+path = "src/main.rs"
+
+[dependencies]
+blake3 = "1.8"
+serde_json = { version = "1.0", features = ["preserve_order"] }
+sha2 = "0.10"
+ureq = { version = "3.2", features = ["json"] }
+
+[target.'cfg(windows)'.dependencies.windows-sys]
+version = "0.61"
+features = [
+    "Win32_Foundation",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Console",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_Registry",
+    "Win32_System_Threading",
+]
+
+[dev-dependencies]
+tempfile = "3"

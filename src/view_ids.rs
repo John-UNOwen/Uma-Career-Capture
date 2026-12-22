@@ -1,0 +1,523 @@
+// ViewId values and screen classes from Hachimi Edge SceneDefine.rs.
+// Career screens are the SingleMode family. Shared race and story screens keep the last answer.
+
+pub(crate) const NONE: i32 = 0;
+pub(crate) const SPLASH: i32 = 1;
+pub(crate) const TITLE: i32 = 2;
+pub(crate) const DOWNLOAD: i32 = 3;
+pub(crate) const DAY_CHANGE_HUB: i32 = 4;
+pub(crate) const SPECIAL_LOGIN_BONUS: i32 = 5;
+pub(crate) const TUTORIAL_OP_MOVIE: i32 = 6;
+pub(crate) const TUTORIAL_GACHA_TOP: i32 = 7;
+pub(crate) const TUTORIAL_CUT_IN_PLAY: i32 = 8;
+pub(crate) const ATT: i32 = 9;
+pub(crate) const ANNOUNCE: i32 = 20;
+pub(crate) const NEW_OP_MOVIE: i32 = 30;
+pub(crate) const HOME: i32 = 100;
+pub(crate) const HOME_HUB: i32 = 101;
+pub(crate) const LIVE: i32 = 200;
+pub(crate) const GACHA_MAIN: i32 = 300;
+pub(crate) const GACHA_RESULT: i32 = 301;
+pub(crate) const RACE_MAIN: i32 = 400;
+pub(crate) const RACE_ANALYZE: i32 = 401;
+pub(crate) const SINGLE_MODE_START: i32 = 1000;
+pub(crate) const SINGLE_MODE_MONTH_START: i32 = 1100;
+pub(crate) const SINGLE_MODE_MAIN: i32 = 1101;
+pub(crate) const SINGLE_MODE_PADDOCK: i32 = 1200;
+pub(crate) const SINGLE_MODE_RACE_ENTRY: i32 = 1210;
+pub(crate) const SINGLE_MODE_CONFIRM_COMPLETE: i32 = 1300;
+pub(crate) const SINGLE_MODE_RESULT: i32 = 1301;
+pub(crate) const SINGLE_MODE_SKILL_LEARNING: i32 = 1400;
+pub(crate) const SINGLE_MODE_SUCCESSION_CUT: i32 = 1500;
+pub(crate) const SINGLE_MODE_SUCCESSION_EVENT: i32 = 1501;
+pub(crate) const SINGLE_MODE_SCENARIO_TEAM_RACE_TOP: i32 = 1600;
+pub(crate) const SINGLE_MODE_SCENARIO_TEAM_RACE_DECK: i32 = 1601;
+pub(crate) const SINGLE_MODE_SCENARIO_TEAM_RACE_CHARA_SELECT: i32 = 1602;
+pub(crate) const SINGLE_MODE_SCENARIO_TEAM_RACE_OPPONENT_SELECT: i32 = 1603;
+pub(crate) const SINGLE_MODE_SCENARIO_TEAM_RACE_RACE_LIST: i32 = 1605;
+pub(crate) const SINGLE_MODE_SCENARIO_TEAM_RACE_PADDOCK: i32 = 1606;
+pub(crate) const SINGLE_MODE_SCENARIO_TEAM_RACE_GRAND_RESULT: i32 = 1607;
+pub(crate) const SINGLE_MODE_SCENARIO_FREE_SHOP: i32 = 1610;
+pub(crate) const SINGLE_MODE_SCENARIO_LIVE_SELECT: i32 = 1620;
+pub(crate) const SINGLE_MODE_SCENARIO_LIVE_TOP: i32 = 1621;
+pub(crate) const SINGLE_MODE_SCENARIO_VENUS_SCENARIO_RACE_TOP: i32 = 1630;
+pub(crate) const SINGLE_MODE_SCENARIO_VENUS_SCENARIO_RACE_PADDOCK: i32 = 1631;
+pub(crate) const SINGLE_MODE_SCENARIO_ARC_INTERNATIONAL_EXCHANGE: i32 = 1641;
+pub(crate) const SINGLE_MODE_SCENARIO_RACE_PADDOCK: i32 = 1642;
+pub(crate) const SINGLE_MODE_SCENARIO_ARC_POTENTIAL: i32 = 1643;
+pub(crate) const SINGLE_MODE_SCENARIO_SPORT_COMPETITION_TOP: i32 = 1650;
+pub(crate) const SINGLE_MODE_SCENARIO_SPORT_COMPETITION_RESULT: i32 = 1651;
+pub(crate) const SINGLE_MODE_SCENARIO_COOK_GARDEN: i32 = 1660;
+pub(crate) const SINGLE_MODE_SCENARIO_COOK_TASTING_TOP: i32 = 1661;
+pub(crate) const SINGLE_MODE_SCENARIO_MECHA_TUNING: i32 = 1670;
+pub(crate) const SINGLE_MODE_SCENARIO_MECHA_SCENARIO_RACE_TOP: i32 = 1671;
+pub(crate) const SINGLE_MODE_SCENARIO_LEGEND_SCENARIO_RACE_TOP: i32 = 1680;
+pub(crate) const SINGLE_MODE_SCENARIO_LEGEND_POPULARITY_CUTT: i32 = 1681;
+pub(crate) const SINGLE_MODE_SCENARIO_PIONEER_CHECK_POINT_TOP: i32 = 1690;
+pub(crate) const SINGLE_MODE_SCENARIO_PIONEER_CHECK_POINT_FINAL_TOP: i32 = 1691;
+pub(crate) const SINGLE_MODE_SCENARIO_PIONEER_PLANNING_ISLAND: i32 = 1692;
+pub(crate) const SINGLE_MODE_SCENARIO_PIONEER_ENDING: i32 = 1693;
+pub(crate) const SINGLE_MODE_SCENARIO_ONSEN_MAP_SELECT: i32 = 1700;
+pub(crate) const SINGLE_MODE_SCENARIO_ONSEN_CHECK_POINT_TOP: i32 = 1701;
+pub(crate) const SINGLE_MODE_SCENARIO_BREEDERS_TEAM_MEETING: i32 = 1710;
+pub(crate) const SINGLE_MODE_SCENARIO_BREEDERS_SELECT_B_C_RACE: i32 = 1711;
+pub(crate) const SINGLE_MODE_SCENARIO_BREEDERS_TEAM_REVIEW: i32 = 1712;
+pub(crate) const SINGLE_MODE_SCENARIO_BREEDERS_B_C_RACE_CARDS: i32 = 1713;
+pub(crate) const SINGLE_MODE_SCENARIO_BREEDERS_TEAM_UNION_PROGRESS_CUTT: i32 = 1714;
+pub(crate) const SINGLE_MODE_SCENARIO_BREEDERS_ENHANCE_LEVEL_INFO: i32 = 1715;
+pub(crate) const SINGLE_MODE_SCENARIO_BREEDERS_B_C_RACE_PADDOCK: i32 = 1716;
+pub(crate) const SINGLE_MODE_SCENARIO_RAMEN_REGION_SELECT: i32 = 1720;
+pub(crate) const SINGLE_MODE_SCENARIO_RAMEN_CHECK_POINT_TOP: i32 = 1721;
+pub(crate) const SINGLE_MODE_SCENARIO_RAMEN_REGION_MAP: i32 = 1722;
+pub(crate) const SINGLE_MODE_SCENARIO_RAMEN_FINAL_CHECK_POINT_TOP: i32 = 1723;
+pub(crate) const STORY: i32 = 3000;
+pub(crate) const EPISODE_MAIN: i32 = 3100;
+pub(crate) const EPISODE_MAIN_CHARACTER_SELECT: i32 = 3101;
+pub(crate) const EPISODE_MAIN_UNLOCK_RACE_CUTIN: i32 = 3102;
+pub(crate) const EPISODE_CHARACTER: i32 = 3200;
+pub(crate) const MAIN_STORY_PADDOCK: i32 = 3310;
+pub(crate) const EPISODE_EXTRA: i32 = 3400;
+pub(crate) const EPISODE_EXTRA_COMMERCIAL: i32 = 3410;
+pub(crate) const STORY_MOVIE: i32 = 3500;
+pub(crate) const TEAM_STADIUM: i32 = 4000;
+pub(crate) const TEAM_STADIUM_DECK_HUB: i32 = 4010;
+pub(crate) const TEAM_STADIUM_DECK: i32 = 4020;
+pub(crate) const TEAM_STADIUM_CHARACTER_SELECT: i32 = 4030;
+pub(crate) const TEAM_STADIUM_OPPONENT_SELECT: i32 = 4040;
+pub(crate) const TEAM_STADIUM_DECIDE: i32 = 4050;
+pub(crate) const TEAM_STADIUM_RACE_LIST: i32 = 4060;
+pub(crate) const TEAM_STADIUM_PADDOCK: i32 = 4070;
+pub(crate) const TEAM_STADIUM_GRAND_RESULT: i32 = 4080;
+pub(crate) const TEAM_STADIUM_RACE_HUB: i32 = 4090;
+pub(crate) const OUT_GAME: i32 = 5000;
+pub(crate) const TRAINED_CHARA_LIST: i32 = 5100;
+pub(crate) const FRIEND: i32 = 5200;
+pub(crate) const CHARACTER_NOTE_TOP: i32 = 5210;
+pub(crate) const CHARACTER_NOTE_SELECT: i32 = 5211;
+pub(crate) const CHARACTER_NOTE_MAIN: i32 = 5212;
+pub(crate) const CHARACTER_CARD_LIMIT_BREAK_CUT: i32 = 5213;
+pub(crate) const CHARACTER_NOTE_HUB: i32 = 5214;
+pub(crate) const TIPS_COMIC: i32 = 5220;
+pub(crate) const TIPS_CHARA: i32 = 5221;
+pub(crate) const PROFILE_TOP: i32 = 5222;
+pub(crate) const HONOR: i32 = 5223;
+pub(crate) const DIRECTORY: i32 = 5224;
+pub(crate) const GALLERY: i32 = 5225;
+pub(crate) const TALK_GALLERY: i32 = 5226;
+pub(crate) const DRESS_CHANGE: i32 = 5227;
+pub(crate) const PROFILE_CARD: i32 = 5310;
+pub(crate) const PROFILE_CARD_HONOR: i32 = 5312;
+pub(crate) const PHOTO_LIBRARY: i32 = 5315;
+pub(crate) const PHOTO_STUDIO: i32 = 5320;
+pub(crate) const PHOTO_STUDIO_PLAY_CUT: i32 = 5321;
+pub(crate) const PHOTO_STUDIO_VIEW_TOP: i32 = 5322;
+pub(crate) const PHOTO_STUDIO_CHARA_VIEWER: i32 = 5323;
+pub(crate) const MISSION: i32 = 5400;
+pub(crate) const CHARACTER_CARD_HAVE_LIST: i32 = 5500;
+pub(crate) const SUPPORT_CARD_LIST: i32 = 5510;
+pub(crate) const SUPPORT_CARD_WAITING_ROOM: i32 = 5530;
+pub(crate) const SUPPORT_CARD_DECK_EDIT: i32 = 5540;
+pub(crate) const CHARACTER_CARD_CATALOG: i32 = 5550;
+pub(crate) const CHARACTER_PIECE_EXCHANGE: i32 = 5560;
+pub(crate) const GENERATE_SUCCESSION_CHARA_HUB: i32 = 5570;
+pub(crate) const GENERATE_SUCCESSION_CHARA_START: i32 = 5571;
+pub(crate) const GENERATE_SUCCESSION_CHARA_PRESET: i32 = 5572;
+pub(crate) const DAILY_RACE: i32 = 5600;
+pub(crate) const DAILY_RACE_PADDOCK: i32 = 5610;
+pub(crate) const LEGEND_RACE: i32 = 5620;
+pub(crate) const LEGEND_RACE_PADDOCK: i32 = 5630;
+pub(crate) const DAILY_LEGEND_RACE_TOP: i32 = 5650;
+pub(crate) const MENU_ITEM: i32 = 5700;
+pub(crate) const FACTOR_UPDATE_PAID: i32 = 5705;
+pub(crate) const LIVE_THEATER: i32 = 5710;
+pub(crate) const MENU_TROPHY_ROOM: i32 = 5720;
+pub(crate) const MENU_SHOP: i32 = 5730;
+pub(crate) const CIRCLE: i32 = 5800;
+pub(crate) const CIRCLE_PROFILE_CARD: i32 = 5810;
+pub(crate) const CHAMPIONS: i32 = 5900;
+pub(crate) const CHAMPIONS_LOBBY: i32 = 5901;
+pub(crate) const CHAMPIONS_PADDOCK: i32 = 5902;
+pub(crate) const CRANE_GAME: i32 = 6000;
+pub(crate) const ROOM_MATCH_HUB: i32 = 6100;
+pub(crate) const ROOM_MATCH_TOP: i32 = 6101;
+pub(crate) const ROOM_MATCH_LOBBY: i32 = 6102;
+pub(crate) const ROOM_MATCH_CHARACTER_SELECT: i32 = 6103;
+pub(crate) const ROOM_MATCH_HOST_ENTRY: i32 = 6104;
+pub(crate) const ROOM_MATCH_GUEST_ENTRY: i32 = 6105;
+pub(crate) const ROOM_MATCH_PADDOCK: i32 = 6106;
+pub(crate) const ROOM_MATCH_CHARACTER_ENTRY: i32 = 6107;
+pub(crate) const ROOM_MATCH_RACE_RESULT: i32 = 6108;
+pub(crate) const ROOM_MATCH_DECK_EDIT: i32 = 6109;
+pub(crate) const PRACTICE_RACE_HUB: i32 = 6200;
+pub(crate) const PRACTICE_RACE_TOP: i32 = 6201;
+pub(crate) const PRACTICE_RACE_SELECT_RACE: i32 = 6202;
+pub(crate) const PRACTICE_RACE_CHARACTER_ENTRY: i32 = 6203;
+pub(crate) const PRACTICE_RACE_CHARACTER_SELECT: i32 = 6204;
+pub(crate) const PRACTICE_RACE_PADDOCK: i32 = 6205;
+pub(crate) const PRACTICE_RACE_RESULT: i32 = 6206;
+pub(crate) const PRACTICE_RACE_DECK_EDIT: i32 = 6207;
+pub(crate) const TRAINING_CHALLENGE_HUB: i32 = 6300;
+pub(crate) const TRAINING_CHALLENGE_TOP: i32 = 6301;
+pub(crate) const TRAINING_CHALLENGE_RANKING: i32 = 6302;
+pub(crate) const SUPPORT_CARD_RANKING: i32 = 6303;
+pub(crate) const JOBS_HUB: i32 = 6450;
+pub(crate) const JOBS_TOP: i32 = 6451;
+pub(crate) const JOBS_PLACE_SELECT: i32 = 6452;
+pub(crate) const JOBS_GENRE_SELECT: i32 = 6453;
+pub(crate) const JOBS_CHARA_SELECT: i32 = 6454;
+pub(crate) const JOBS_CONFIRM: i32 = 6455;
+pub(crate) const JOBS_RESULT: i32 = 6456;
+pub(crate) const CONST_WALKING_TOP: i32 = 6501;
+pub(crate) const SCHEDULE_BOOK_TOP: i32 = 6500;
+pub(crate) const IDLE_SINGLE_MODE_PLAY_CUT: i32 = 6600;
+pub(crate) const CRANE_GAME_TOP: i32 = 7010;
+pub(crate) const PLUSHIE_CATALOG: i32 = 7011;
+pub(crate) const CRANE_GAME_HUB: i32 = 7012;
+pub(crate) const CRANE_GAME_CHARACTER_SELECT: i32 = 7013;
+pub(crate) const STORY_EVENT_HUB: i32 = 8100;
+pub(crate) const STORY_EVENT_TOP: i32 = 8101;
+pub(crate) const STORY_EVENT_MISSION: i32 = 8102;
+pub(crate) const ROULETTE_DERBY: i32 = 8103;
+pub(crate) const CHALLENGE_MATCH_HUB: i32 = 8150;
+pub(crate) const CHALLENGE_MATCH_TOP: i32 = 8151;
+pub(crate) const CHALLENGE_MATCH_CHARA_SELECT: i32 = 8153;
+pub(crate) const CHALLENGE_MATCH_PADDOCK: i32 = 8160;
+pub(crate) const TRANSFER_EVENT: i32 = 8200;
+pub(crate) const TRANSFER_ROTATION: i32 = 8210;
+pub(crate) const TEAM_BUILDING_HUB: i32 = 8250;
+pub(crate) const TEAM_BUILDING_TOP: i32 = 8251;
+pub(crate) const TEAM_BUILDING_OPPONENT_SELECT: i32 = 8252;
+pub(crate) const TEAM_BUILDING_MY_TEAM_INFO: i32 = 8253;
+pub(crate) const TEAM_BUILDING_CAPTAIN_SELECT: i32 = 8254;
+pub(crate) const TEAM_BUILDING_SCOUT: i32 = 8255;
+pub(crate) const TEAM_BUILDING_VS_CUTIN: i32 = 8256;
+pub(crate) const TEAM_BUILDING_COLLECTION: i32 = 8257;
+pub(crate) const TEAM_BUILDING_FIRST_TRANSITION: i32 = 8258;
+pub(crate) const TEAM_BUILDING_PADDOCK: i32 = 8260;
+pub(crate) const TEAM_BUILDING_SCOUT_RANKING: i32 = 8261;
+pub(crate) const TEAM_BUILDING_SPECIAL_RACE_OPPONENT_SELECT: i32 = 8262;
+pub(crate) const TEAM_BUILDING_ENDING: i32 = 8263;
+pub(crate) const HEROES_HUB: i32 = 8270;
+pub(crate) const HEROES_OPENING: i32 = 8271;
+pub(crate) const HEROES_TOP: i32 = 8272;
+pub(crate) const HEROES_TEAM_EDIT: i32 = 8275;
+pub(crate) const HEROES_TEAM_MEMBER_SELECT: i32 = 8276;
+pub(crate) const HEROES_GET_SKILL_EVENT: i32 = 8277;
+pub(crate) const HEROES_STAGE1_MATCHING_RESULT: i32 = 8280;
+pub(crate) const HEROES_STAGE1_RACING_BASE: i32 = 8281;
+pub(crate) const HEROES_STAGE1_GRAND_RESULT: i32 = 8282;
+pub(crate) const HEROES_FINAL_RACE_LIST: i32 = 8290;
+pub(crate) const HEROES_PADDOCK: i32 = 8295;
+pub(crate) const COLLECT_EVENT_MAP_HUB: i32 = 8310;
+pub(crate) const COLLECT_EVENT_MAP: i32 = 8311;
+pub(crate) const COLLECT_EVENT_LOGIN_BONUS_GALLERY: i32 = 8312;
+pub(crate) const COLLECT_RAID_HUB: i32 = 8320;
+pub(crate) const COLLECT_RAID_TOP: i32 = 8321;
+pub(crate) const COLLECT_RAID_MISSION: i32 = 8322;
+pub(crate) const FACTOR_RESEARCH_HUB: i32 = 8350;
+pub(crate) const FACTOR_RESEARCH_TOP: i32 = 8351;
+pub(crate) const FACTOR_RESEARCH_CHARA_SELECT: i32 = 8352;
+pub(crate) const ULTIMATE_RACE: i32 = 8360;
+pub(crate) const ULTIMATE_RACE_PADDOCK: i32 = 8361;
+pub(crate) const CAMPAIGN_RAFFLE: i32 = 8400;
+pub(crate) const CAMPAIGNS_VALENTINE_SP_STORY: i32 = 8401;
+pub(crate) const TRAINING_REPORT: i32 = 8450;
+pub(crate) const MAP_EVENT: i32 = 8500;
+pub(crate) const MAX: i32 = 9999;
+
+pub(crate) const CAREER_VIEWS: &[i32] = &[
+    SINGLE_MODE_MONTH_START,
+    SINGLE_MODE_MAIN,
+    SINGLE_MODE_PADDOCK,
+    SINGLE_MODE_RACE_ENTRY,
+    SINGLE_MODE_CONFIRM_COMPLETE,
+    SINGLE_MODE_RESULT,
+    SINGLE_MODE_SKILL_LEARNING,
+    SINGLE_MODE_SUCCESSION_CUT,
+    SINGLE_MODE_SUCCESSION_EVENT,
+    SINGLE_MODE_SCENARIO_TEAM_RACE_TOP,
+    SINGLE_MODE_SCENARIO_TEAM_RACE_DECK,
+    SINGLE_MODE_SCENARIO_TEAM_RACE_CHARA_SELECT,
+    SINGLE_MODE_SCENARIO_TEAM_RACE_OPPONENT_SELECT,
+    SINGLE_MODE_SCENARIO_TEAM_RACE_RACE_LIST,
+    SINGLE_MODE_SCENARIO_TEAM_RACE_PADDOCK,
+    SINGLE_MODE_SCENARIO_TEAM_RACE_GRAND_RESULT,
+    SINGLE_MODE_SCENARIO_FREE_SHOP,
+    SINGLE_MODE_SCENARIO_LIVE_SELECT,
+    SINGLE_MODE_SCENARIO_LIVE_TOP,
+    SINGLE_MODE_SCENARIO_VENUS_SCENARIO_RACE_TOP,
+    SINGLE_MODE_SCENARIO_VENUS_SCENARIO_RACE_PADDOCK,
+    SINGLE_MODE_SCENARIO_ARC_INTERNATIONAL_EXCHANGE,
+    SINGLE_MODE_SCENARIO_RACE_PADDOCK,
+    SINGLE_MODE_SCENARIO_ARC_POTENTIAL,
+    SINGLE_MODE_SCENARIO_SPORT_COMPETITION_TOP,
+    SINGLE_MODE_SCENARIO_SPORT_COMPETITION_RESULT,
+    SINGLE_MODE_SCENARIO_COOK_GARDEN,
+    SINGLE_MODE_SCENARIO_COOK_TASTING_TOP,
+    SINGLE_MODE_SCENARIO_MECHA_TUNING,
+    SINGLE_MODE_SCENARIO_MECHA_SCENARIO_RACE_TOP,
+    SINGLE_MODE_SCENARIO_LEGEND_SCENARIO_RACE_TOP,
+    SINGLE_MODE_SCENARIO_LEGEND_POPULARITY_CUTT,
+    SINGLE_MODE_SCENARIO_PIONEER_CHECK_POINT_TOP,
+    SINGLE_MODE_SCENARIO_PIONEER_CHECK_POINT_FINAL_TOP,
+    SINGLE_MODE_SCENARIO_PIONEER_PLANNING_ISLAND,
+    SINGLE_MODE_SCENARIO_PIONEER_ENDING,
+    SINGLE_MODE_SCENARIO_ONSEN_MAP_SELECT,
+    SINGLE_MODE_SCENARIO_ONSEN_CHECK_POINT_TOP,
+    SINGLE_MODE_SCENARIO_BREEDERS_TEAM_MEETING,
+    SINGLE_MODE_SCENARIO_BREEDERS_SELECT_B_C_RACE,
+    SINGLE_MODE_SCENARIO_BREEDERS_TEAM_REVIEW,
+    SINGLE_MODE_SCENARIO_BREEDERS_B_C_RACE_CARDS,
+    SINGLE_MODE_SCENARIO_BREEDERS_TEAM_UNION_PROGRESS_CUTT,
+    SINGLE_MODE_SCENARIO_BREEDERS_ENHANCE_LEVEL_INFO,
+    SINGLE_MODE_SCENARIO_BREEDERS_B_C_RACE_PADDOCK,
+    SINGLE_MODE_SCENARIO_RAMEN_REGION_SELECT,
+    SINGLE_MODE_SCENARIO_RAMEN_CHECK_POINT_TOP,
+    SINGLE_MODE_SCENARIO_RAMEN_REGION_MAP,
+    SINGLE_MODE_SCENARIO_RAMEN_FINAL_CHECK_POINT_TOP,
+];
+
+pub(crate) const SHARED_VIEWS: &[i32] = &[
+    NONE,
+    RACE_MAIN,
+    RACE_ANALYZE,
+    STORY,
+    EPISODE_MAIN,
+    EPISODE_MAIN_CHARACTER_SELECT,
+    EPISODE_MAIN_UNLOCK_RACE_CUTIN,
+    EPISODE_CHARACTER,
+    MAIN_STORY_PADDOCK,
+    EPISODE_EXTRA,
+    EPISODE_EXTRA_COMMERCIAL,
+    STORY_MOVIE,
+    IDLE_SINGLE_MODE_PLAY_CUT,
+    STORY_EVENT_HUB,
+    STORY_EVENT_TOP,
+    STORY_EVENT_MISSION,
+    CAMPAIGNS_VALENTINE_SP_STORY,
+];
+
+pub(crate) const OUTSIDE_VIEWS: &[i32] = &[
+    // Trainee and deck selection happens before a career exists.
+    SINGLE_MODE_START,
+    SPLASH,
+    TITLE,
+    DOWNLOAD,
+    DAY_CHANGE_HUB,
+    SPECIAL_LOGIN_BONUS,
+    TUTORIAL_OP_MOVIE,
+    TUTORIAL_GACHA_TOP,
+    TUTORIAL_CUT_IN_PLAY,
+    ATT,
+    ANNOUNCE,
+    NEW_OP_MOVIE,
+    HOME,
+    HOME_HUB,
+    LIVE,
+    GACHA_MAIN,
+    GACHA_RESULT,
+    TEAM_STADIUM,
+    TEAM_STADIUM_DECK_HUB,
+    TEAM_STADIUM_DECK,
+    TEAM_STADIUM_CHARACTER_SELECT,
+    TEAM_STADIUM_OPPONENT_SELECT,
+    TEAM_STADIUM_DECIDE,
+    TEAM_STADIUM_RACE_LIST,
+    TEAM_STADIUM_PADDOCK,
+    TEAM_STADIUM_GRAND_RESULT,
+    TEAM_STADIUM_RACE_HUB,
+    OUT_GAME,
+    TRAINED_CHARA_LIST,
+    FRIEND,
+    CHARACTER_NOTE_TOP,
+    CHARACTER_NOTE_SELECT,
+    CHARACTER_NOTE_MAIN,
+    CHARACTER_CARD_LIMIT_BREAK_CUT,
+    CHARACTER_NOTE_HUB,
+    TIPS_COMIC,
+    TIPS_CHARA,
+    PROFILE_TOP,
+    HONOR,
+    DIRECTORY,
+    GALLERY,
+    TALK_GALLERY,
+    DRESS_CHANGE,
+    PROFILE_CARD,
+    PROFILE_CARD_HONOR,
+    PHOTO_LIBRARY,
+    PHOTO_STUDIO,
+    PHOTO_STUDIO_PLAY_CUT,
+    PHOTO_STUDIO_VIEW_TOP,
+    PHOTO_STUDIO_CHARA_VIEWER,
+    MISSION,
+    CHARACTER_CARD_HAVE_LIST,
+    SUPPORT_CARD_LIST,
+    SUPPORT_CARD_WAITING_ROOM,
+    SUPPORT_CARD_DECK_EDIT,
+    CHARACTER_CARD_CATALOG,
+    CHARACTER_PIECE_EXCHANGE,
+    GENERATE_SUCCESSION_CHARA_HUB,
+    GENERATE_SUCCESSION_CHARA_START,
+    GENERATE_SUCCESSION_CHARA_PRESET,
+    DAILY_RACE,
+    DAILY_RACE_PADDOCK,
+    LEGEND_RACE,
+    LEGEND_RACE_PADDOCK,
+    DAILY_LEGEND_RACE_TOP,
+    MENU_ITEM,
+    FACTOR_UPDATE_PAID,
+    LIVE_THEATER,
+    MENU_TROPHY_ROOM,
+    MENU_SHOP,
+    CIRCLE,
+    CIRCLE_PROFILE_CARD,
+    CHAMPIONS,
+    CHAMPIONS_LOBBY,
+    CHAMPIONS_PADDOCK,
+    CRANE_GAME,
+    ROOM_MATCH_HUB,
+    ROOM_MATCH_TOP,
+    ROOM_MATCH_LOBBY,
+    ROOM_MATCH_CHARACTER_SELECT,
+    ROOM_MATCH_HOST_ENTRY,
+    ROOM_MATCH_GUEST_ENTRY,
+    ROOM_MATCH_PADDOCK,
+    ROOM_MATCH_CHARACTER_ENTRY,
+    ROOM_MATCH_RACE_RESULT,
+    ROOM_MATCH_DECK_EDIT,
+    PRACTICE_RACE_HUB,
+    PRACTICE_RACE_TOP,
+    PRACTICE_RACE_SELECT_RACE,
+    PRACTICE_RACE_CHARACTER_ENTRY,
+    PRACTICE_RACE_CHARACTER_SELECT,
+    PRACTICE_RACE_PADDOCK,
+    PRACTICE_RACE_RESULT,
+    PRACTICE_RACE_DECK_EDIT,
+    TRAINING_CHALLENGE_HUB,
+    TRAINING_CHALLENGE_TOP,
+    TRAINING_CHALLENGE_RANKING,
+    SUPPORT_CARD_RANKING,
+    JOBS_HUB,
+    JOBS_TOP,
+    JOBS_PLACE_SELECT,
+    JOBS_GENRE_SELECT,
+    JOBS_CHARA_SELECT,
+    JOBS_CONFIRM,
+    JOBS_RESULT,
+    CONST_WALKING_TOP,
+    SCHEDULE_BOOK_TOP,
+    CRANE_GAME_TOP,
+    PLUSHIE_CATALOG,
+    CRANE_GAME_HUB,
+    CRANE_GAME_CHARACTER_SELECT,
+    ROULETTE_DERBY,
+    CHALLENGE_MATCH_HUB,
+    CHALLENGE_MATCH_TOP,
+    CHALLENGE_MATCH_CHARA_SELECT,
+    CHALLENGE_MATCH_PADDOCK,
+    TRANSFER_EVENT,
+    TRANSFER_ROTATION,
+    TEAM_BUILDING_HUB,
+    TEAM_BUILDING_TOP,
+    TEAM_BUILDING_OPPONENT_SELECT,
+    TEAM_BUILDING_MY_TEAM_INFO,
+    TEAM_BUILDING_CAPTAIN_SELECT,
+    TEAM_BUILDING_SCOUT,
+    TEAM_BUILDING_VS_CUTIN,
+    TEAM_BUILDING_COLLECTION,
+    TEAM_BUILDING_FIRST_TRANSITION,
+    TEAM_BUILDING_PADDOCK,
+    TEAM_BUILDING_SCOUT_RANKING,
+    TEAM_BUILDING_SPECIAL_RACE_OPPONENT_SELECT,
+    TEAM_BUILDING_ENDING,
+    HEROES_HUB,
+    HEROES_OPENING,
+    HEROES_TOP,
+    HEROES_TEAM_EDIT,
+    HEROES_TEAM_MEMBER_SELECT,
+    HEROES_GET_SKILL_EVENT,
+    HEROES_STAGE1_MATCHING_RESULT,
+    HEROES_STAGE1_RACING_BASE,
+    HEROES_STAGE1_GRAND_RESULT,
+    HEROES_FINAL_RACE_LIST,
+    HEROES_PADDOCK,
+    COLLECT_EVENT_MAP_HUB,
+    COLLECT_EVENT_MAP,
+    COLLECT_EVENT_LOGIN_BONUS_GALLERY,
+    COLLECT_RAID_HUB,
+    COLLECT_RAID_TOP,
+    COLLECT_RAID_MISSION,
+    FACTOR_RESEARCH_HUB,
+    FACTOR_RESEARCH_TOP,
+    FACTOR_RESEARCH_CHARA_SELECT,
+    ULTIMATE_RACE,
+    ULTIMATE_RACE_PADDOCK,
+    CAMPAIGN_RAFFLE,
+    TRAINING_REPORT,
+    MAP_EVENT,
+];
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum Screen {
+    Career,
+    Outside,
+    Shared,
+    Unknown,
+}
+
+pub(crate) fn screen_for(view: i32) -> Screen {
+    if view == MAX {
+        return Screen::Unknown;
+    }
+    if CAREER_VIEWS.contains(&view) {
+        Screen::Career
+    } else if SHARED_VIEWS.contains(&view) {
+        Screen::Shared
+    } else if OUTSIDE_VIEWS.contains(&view) {
+        Screen::Outside
+    } else {
+        Screen::Unknown
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn classifies_game_view_ids() {
+        assert_eq!(screen_for(SINGLE_MODE_START), Screen::Outside);
+        assert_eq!(screen_for(SINGLE_MODE_MAIN), Screen::Career);
+        assert_eq!(
+            screen_for(SINGLE_MODE_SCENARIO_RAMEN_FINAL_CHECK_POINT_TOP),
+            Screen::Career
+        );
+        assert_eq!(screen_for(TITLE), Screen::Outside);
+        assert_eq!(screen_for(HOME), Screen::Outside);
+        assert_eq!(screen_for(HOME_HUB), Screen::Outside);
+        assert_eq!(screen_for(OUT_GAME), Screen::Outside);
+        assert_eq!(screen_for(FRIEND), Screen::Outside);
+        assert_eq!(screen_for(TEAM_STADIUM), Screen::Outside);
+        assert_eq!(screen_for(RACE_MAIN), Screen::Shared);
+        assert_eq!(screen_for(RACE_ANALYZE), Screen::Shared);
+        assert_eq!(screen_for(STORY), Screen::Shared);
+        assert_eq!(screen_for(STORY_MOVIE), Screen::Shared);
+        assert_eq!(screen_for(EPISODE_MAIN), Screen::Shared);
+        assert_eq!(screen_for(NONE), Screen::Shared);
+        assert_eq!(screen_for(MAX), Screen::Unknown);
+        assert_eq!(screen_for(123456), Screen::Unknown);
+    }
+
+    #[test]
+    fn every_table_entry_has_its_screen_class() {
+        for view in CAREER_VIEWS {
+            assert_eq!(screen_for(*view), Screen::Career, "view {view}");
+        }
+        for view in SHARED_VIEWS {
+            assert_eq!(screen_for(*view), Screen::Shared, "view {view}");
+        }
+        for view in OUTSIDE_VIEWS {
+            assert_eq!(screen_for(*view), Screen::Outside, "view {view}");
+        }
+    }
+}

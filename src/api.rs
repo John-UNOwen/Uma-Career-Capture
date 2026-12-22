@@ -5,6 +5,7 @@ use std::sync::OnceLock;
 
 pub type GetApiFn = extern "C" fn(name: *const c_char) -> *mut c_void;
 pub type GameInitializedCallback = unsafe extern "C" fn(userdata: *mut c_void);
+pub type PresentCallback = unsafe extern "C" fn(swapchain: *mut c_void, userdata: *mut c_void);
 
 type LogFn = unsafe extern "C" fn(level: i32, target: *const c_char, message: *const c_char);
 type InstanceFn = unsafe extern "C" fn() -> *const c_void;
@@ -28,6 +29,12 @@ type StringLengthFn = unsafe extern "C" fn(s: *mut c_void) -> i32;
 type BaseDirFn = unsafe extern "C" fn() -> *const c_char;
 type RegisterGameInitFn =
     unsafe extern "C" fn(callback: Option<GameInitializedCallback>, userdata: *mut c_void) -> bool;
+type RegisterPresentFn =
+    unsafe extern "C" fn(callback: Option<PresentCallback>, userdata: *mut c_void) -> bool;
+type GetMainThreadFn = unsafe extern "C" fn() -> *mut c_void;
+type ScheduleOnThreadFn =
+    unsafe extern "C" fn(thread: *mut c_void, callback: unsafe extern "C" fn());
+type GetSingletonLikeInstanceFn = unsafe extern "C" fn(class: *mut c_void) -> *mut c_void;
 
 pub struct Api {
     log: LogFn,
@@ -42,6 +49,10 @@ pub struct Api {
     string_length: Option<StringLengthFn>,
     base_dir: Option<BaseDirFn>,
     register_game_init: Option<RegisterGameInitFn>,
+    register_present_callback: Option<RegisterPresentFn>,
+    get_main_thread: Option<GetMainThreadFn>,
+    schedule_on_thread: Option<ScheduleOnThreadFn>,
+    get_singleton_like_instance: Option<GetSingletonLikeInstanceFn>,
 }
 
 static API: OnceLock<Api> = OnceLock::new();
@@ -76,6 +87,13 @@ pub unsafe fn init(get_api: GetApiFn) -> bool {
         string_length: optional(entry(get_api, c"il2cpp_string_length")),
         base_dir: optional(entry(get_api, c"hachimi_get_base_dir")),
         register_game_init: optional(entry(get_api, c"hachimi_register_on_game_initialized")),
+        register_present_callback: optional(entry(get_api, c"hachimi_register_present_callback")),
+        get_main_thread: optional(entry(get_api, c"il2cpp_get_main_thread")),
+        schedule_on_thread: optional(entry(get_api, c"il2cpp_schedule_on_thread")),
+        get_singleton_like_instance: optional(entry(
+            get_api,
+            c"il2cpp_get_singleton_like_instance",
+        )),
     };
     let _ = API.set(api);
     API.get().is_some()
@@ -189,5 +207,48 @@ impl Api {
             return false;
         };
         unsafe { register(Some(callback), std::ptr::null_mut()) }
+    }
+
+    pub fn register_present_callback(&self, callback: PresentCallback) -> bool {
+        let Some(register) = self.register_present_callback else {
+            return false;
+        };
+        unsafe { register(Some(callback), std::ptr::null_mut()) }
+    }
+
+    pub fn has_schedule_on_thread(&self) -> bool {
+        self.schedule_on_thread.is_some()
+    }
+
+    pub fn has_singleton_like_instance(&self) -> bool {
+        self.get_singleton_like_instance.is_some()
+    }
+
+    pub fn main_thread_checked(&self) -> Option<*mut c_void> {
+        let get = self.get_main_thread?;
+        let thread = unsafe { get() };
+        (!thread.is_null()).then_some(thread)
+    }
+
+    pub fn schedule_on_thread(
+        &self,
+        thread: *mut c_void,
+        callback: unsafe extern "C" fn(),
+    ) -> bool {
+        let Some(schedule) = self.schedule_on_thread else {
+            return false;
+        };
+        if thread.is_null() {
+            return false;
+        }
+        unsafe { schedule(thread, callback) };
+        true
+    }
+
+    pub fn singleton_like_instance(&self, class: *mut c_void) -> *mut c_void {
+        match self.get_singleton_like_instance {
+            Some(get) if !class.is_null() => unsafe { get(class) },
+            _ => std::ptr::null_mut(),
+        }
     }
 }

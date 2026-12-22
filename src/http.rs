@@ -5,6 +5,8 @@
 //! the game will post. `WWWRequest.Post` supplies the URL for that array. `get_bytes` returns the
 //! compressed response array and binds it to the request object. `DecompressResponse` returns the
 //! decompressed body for that array. `Dispose` closes a request that never got a response.
+//! `CompressRequest` uses this plugin's own MinHook instance so another plugin can hook the same
+//! address before or after this plugin and both detours still run.
 
 use std::collections::VecDeque;
 use std::ffi::{c_void, CStr};
@@ -108,7 +110,7 @@ pub fn install() -> bool {
     let helper = api.class(umamusume, c"Gallop", c"HttpHelper");
     let www = api.class(cute_http, c"Cute.Http", c"WWWRequest");
     let results = [
-        install_one(
+        install_own(
             api,
             helper,
             c"CompressRequest",
@@ -157,6 +159,53 @@ pub fn install() -> bool {
     }
 }
 
+fn hook_failure_message(name: &str) -> String {
+    format!(
+        "career_capture: could not hook {name}: another loaded plugin already owns this hook address (Hachimi allows one hook per address)."
+    )
+}
+
+fn install_own(
+    api: &api::Api,
+    class: *mut c_void,
+    name: &CStr,
+    argc: i32,
+    detour: usize,
+    slot: &AtomicUsize,
+) -> bool {
+    if class.is_null() {
+        api::warn(&format!(
+            "career_capture: class missing for {}",
+            name.to_string_lossy()
+        ));
+        return false;
+    }
+    let address = api.method_addr(class, name, argc);
+    if address.is_null() {
+        api::warn(&format!(
+            "career_capture: {} not found",
+            name.to_string_lossy()
+        ));
+        return false;
+    }
+    match crate::own_hook::install(address, detour as *mut c_void, slot) {
+        Ok(()) => {
+            api::info(&format!(
+                "career_capture: hooked {}",
+                name.to_string_lossy()
+            ));
+            true
+        }
+        Err(error) => {
+            api::warn(&format!(
+                "career_capture: could not hook {}: {error}",
+                name.to_string_lossy()
+            ));
+            false
+        }
+    }
+}
+
 fn install_one(
     api: &api::Api,
     class: *mut c_void,
@@ -182,10 +231,7 @@ fn install_one(
     }
     let trampoline = api.hook(address, detour as *mut c_void);
     if trampoline.is_null() {
-        api::warn(&format!(
-            "career_capture: could not hook {} (another recorder plugin may already own it)",
-            name.to_string_lossy()
-        ));
+        api::warn(&hook_failure_message(&name.to_string_lossy()));
         return false;
     }
     slot.store(trampoline as usize, Ordering::Release);
@@ -333,7 +379,7 @@ fn remember_active(owner: usize, body: Option<Vec<u8>>, url: String) -> Option<J
     if body_missing {
         warn_once(
             &mut pair,
-            "request body missing at Post, another plugin may own CompressRequest",
+            "request body missing at Post: the CompressRequest hook is not active, so commands and event choices are missing",
         );
     }
     if let Some(root) = managed::Root::pin(owner as *mut c_void) {
@@ -422,5 +468,19 @@ fn warn_once(pair: &mut Pairing, message: &str) {
     if pair.warned < 4 {
         pair.warned += 1;
         api::warn(&format!("career_capture: {message}"));
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn hachimi_conflict_warning_names_the_hook() {
+        let text = hook_failure_message("DecompressResponse");
+        assert!(text.starts_with("career_capture: could not hook DecompressResponse: "));
+        assert!(text.contains("another loaded plugin already owns this hook address"));
+        assert!(text.contains("Hachimi allows one hook per address"));
+        assert!(!text.contains("Request bodies"));
     }
 }

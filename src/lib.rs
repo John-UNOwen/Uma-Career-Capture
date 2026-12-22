@@ -8,8 +8,12 @@
 mod api;
 mod decode;
 mod http;
+mod launch;
 mod managed;
+mod own_hook;
 mod privacy;
+mod session;
+mod view_ids;
 mod writer;
 
 use std::ffi::c_void;
@@ -69,12 +73,34 @@ fn init(get_api: api::GetApiFn, version: i32) -> bool {
     }
 
     http::set_capture_all(config.capture_all);
-    if !writer::start(base, config.output_dir) {
+    if !writer::start(base.clone(), config.output_dir.clone()) {
         api::error("career_capture: writer did not start, capture disabled");
         return false;
     }
+    session::begin(&base, &config.output_dir);
     install_or_defer();
+    if !config.launch.is_empty() {
+        start_launch(config.launch, base.join(&config.output_dir));
+    }
     true
+}
+
+fn start_launch(entries: Vec<launch::LaunchEntry>, capture_dir: PathBuf) {
+    let spawned = std::thread::Builder::new()
+        .name("career-capture-launch".to_owned())
+        .spawn(move || {
+            let mut log = |warn: bool, line: &str| {
+                if warn {
+                    api::warn(line);
+                } else {
+                    api::info(line);
+                }
+            };
+            launch::run(&entries, &capture_dir, std::process::id(), &mut log);
+        });
+    if spawned.is_err() {
+        api::error("career_capture: could not start the launch thread");
+    }
 }
 
 fn base_dir() -> PathBuf {
@@ -108,13 +134,14 @@ unsafe extern "C" fn late_init(_userdata: *mut c_void) {
 
 fn install_once() {
     INSTALL.get_or_init(|| {
-        if http::install() {
+        let hooks = http::install();
+        if hooks {
             api::info("career_capture: ready, every single-mode call will be recorded");
-            true
         } else {
             api::warn("career_capture: hooks are incomplete, capture may be partial");
-            false
         }
+        session::start_monitor();
+        hooks
     });
 }
 
@@ -132,6 +159,7 @@ struct Config {
     enabled: bool,
     output_dir: String,
     capture_all: bool,
+    launch: Vec<launch::LaunchEntry>,
 }
 
 impl Config {
@@ -141,6 +169,7 @@ impl Config {
             enabled: true,
             output_dir: DEFAULT_OUTPUT_DIR.to_owned(),
             capture_all: false,
+            launch: Vec::new(),
         };
         let Ok(text) = std::fs::read_to_string(&path) else {
             return config;
@@ -165,6 +194,68 @@ impl Config {
         if let Some(value) = value.get("capture_all").and_then(Value::as_bool) {
             config.capture_all = value;
         }
+        match value.get("launch") {
+            None | Some(Value::Null) => {}
+            Some(Value::Array(items)) => {
+                for (index, item) in items.iter().enumerate() {
+                    match launch::parse_entry(item) {
+                        Ok(entry) => config.launch.push(entry),
+                        Err(reason) => api::warn(&format!(
+                            "career_capture: launch entry {} skipped: {reason}",
+                            index + 1
+                        )),
+                    }
+                }
+            }
+            Some(_) => api::warn("career_capture: launch is not a list, ignored"),
+        }
         config
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::sync::atomic::{AtomicUsize, Ordering};
+
+    static TEMP_COUNTER: AtomicUsize = AtomicUsize::new(0);
+
+    fn temp_dir(label: &str) -> PathBuf {
+        let count = TEMP_COUNTER.fetch_add(1, Ordering::Relaxed);
+        let dir = std::env::temp_dir().join(format!(
+            "career-capture-config-{}-{label}-{count}",
+            std::process::id()
+        ));
+        let _ = std::fs::remove_dir_all(&dir);
+        dir
+    }
+
+    #[test]
+    fn config_loads_launch_entries_and_skips_malformed_ones() {
+        let dir = temp_dir("launch");
+        std::fs::create_dir_all(&dir).unwrap();
+        let text = r#"{
+            "output_dir": "captures",
+            "launch": [
+                {"name": "advisor", "exe": "C:\\Python\\python.exe", "args": ["-m", "x", "{game_pid}"]},
+                {"name": "bad", "exe": 7},
+                {"name": "overlay", "exe": "C:\\Python\\pythonw.exe", "window": false}
+            ]
+        }"#;
+        std::fs::write(dir.join(CONFIG_FILE), text).unwrap();
+        let config = Config::load(&dir);
+        assert_eq!(config.output_dir, "captures");
+        assert_eq!(config.launch.len(), 2);
+        assert_eq!(config.launch[0].name, "advisor");
+        assert_eq!(config.launch[1].name, "overlay");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn config_without_launch_entries_starts_nothing() {
+        let dir = temp_dir("no-launch");
+        let config = Config::load(&dir);
+        assert!(config.launch.is_empty());
+        assert_eq!(config.output_dir, DEFAULT_OUTPUT_DIR);
     }
 }
